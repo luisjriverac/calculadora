@@ -275,21 +275,21 @@ function recalcular(){
     principal = monto*TASA_BR_VE; moneda='VES'; tasa = TASA_BR_VE;
     memVes = {usd: Math.round(principal/TASA_USD_VES*100)/100, ves: principal};
     extra = formato(principal/TASA_USD_VES) + ' USD';
-    texto = 'Hola, quiero enviar R$ ' + formato(monto) + ' (Brasil a Venezuela). Son ' + formato(principal) + ' VES con la tasa ' + formato(tasa) + '.';
+    texto = 'Hola.! Enviaré ' + formato(monto) + ' reales\nCon la tasa que tienes en ' + formato(tasa) + '\nPara recibir ' + formato(principal) + ' bolívares';
   } else if(modo==='VE'){
     principal = monto/TASA_VE_BR; moneda='BRL'; tasa = TASA_VE_BR;
     memVes = {usd: Math.round(monto/TASA_USD_VES*100)/100, ves: monto};
     extra = formato(monto/TASA_USD_VES) + ' USD';
-    texto = 'Hola, quiero enviar Bs. ' + formato(monto) + ' (Venezuela a Brasil). Son ' + formato(principal) + ' BRL con la tasa ' + formato(tasa) + '.';
+    texto = 'Hola.! Enviaré ' + formato(monto) + ' bolívares\nCon la tasa que tienes en ' + formato(tasa) + '\nPara recibir ' + formato(principal) + ' reales';
   } else {
     var ves = (memVes && Math.abs(monto-memVes.usd)<0.005) ? memVes.ves : monto*TASA_USD_VES;
     moneda='BRL'; extra = formato(ves) + ' VES';
     if(modo==='USD_ENV'){
       principal = Math.round(ves/TASA_BR_VE*100)/100;
-      texto = 'Hola, quiero que lleguen US$ ' + formato(monto) + ' a Venezuela. Debo enviar R$ ' + formato(principal) + '.';
+      texto = 'Hola.! Enviaré ' + formato(monto) + ' dólares a Venezuela\nYa te envío los ' + formato(principal) + ' reales';
     } else {
       principal = ves/TASA_VE_BR;
-      texto = 'Hola, tengo US$ ' + formato(monto) + ' en Venezuela y quiero recibirlos en Brasil. Son R$ ' + formato(principal) + '.';
+      texto = 'Hola.! Tengo ' + formato(monto) + ' dólares en Bolívares\nQuiero recibir ' + formato(principal) + ' reales.';
     }
   }
   box.classList.add('on');
